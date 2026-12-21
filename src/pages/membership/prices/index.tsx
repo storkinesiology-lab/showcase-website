@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import style from './index.module.scss';
 import { Button } from '../../../components/ui/button';
-import { useNavigate } from 'react-router';
 
 enum Items {
     Students = 'Students',
@@ -17,12 +16,27 @@ const itemsData: Record<Items, number | undefined> = {
     [Items.Donation]: undefined,
 };
 
+const stripeLinks: Record<Items, string | undefined> = {
+    [Items.Students]: process.env.REACT_APP_STRIPE_LINK_STUDENTS,
+    [Items.Emerging]: process.env.REACT_APP_STRIPE_LINK_EMERGING,
+    [Items.Senior]: process.env.REACT_APP_STRIPE_LINK_SENIOR,
+    [Items.Donation]: process.env.REACT_APP_STRIPE_LINK_DONATION,
+};
+
+const goToCheckout = (item: Items) => {
+    const url = stripeLinks[item];
+    if (!url) {
+        console.error(`Missing Stripe payment link for "${item}". Check your .env and restart the dev server.`);
+        return;
+    }
+    window.location.href = url;
+};
+
 type MembershipPricesProps = {
     isMobile: boolean;
 }
 
 export const MembershipPrices = (props : MembershipPricesProps) => {
-    const navigate = useNavigate();
     const [item, setItem] = useState<Items>(Items.Students);
     
     return (
@@ -53,13 +67,13 @@ export const MembershipPrices = (props : MembershipPricesProps) => {
                             <div className={style.mobileExplanation}>
                                 <div>
                                     <h2 className={style.mobileExplanationTitle}>
-                                        CAD $${itemsData[item]} per year
+                                        CAD ${itemsData[item]} per year
                                     </h2>
                                     <p>
                                         Membership fee for ${item.toString().toLowerCase()}
                                     </p>
                                 </div>
-                                <Button color="green" selected={true} onClick={() => navigate('/missions')}>
+                                <Button color="green" selected={true} onClick={() => goToCheckout(item)}>
                                     {`Join as a ${item.toString().toLowerCase()}`}
                                 </Button>
                             </div>
@@ -68,7 +82,7 @@ export const MembershipPrices = (props : MembershipPricesProps) => {
                                 <h2 className={style.mobileExplanationTitle}>
                                     Make a donation of any amount you wish
                                 </h2>
-                                <Button color="green" selected={true} onClick={() => alert('Redirecting to Stripe API...')}>
+                                <Button color="green" selected={true} onClick={() => goToCheckout(item)}>
                                     Donate to STORK
                                 </Button>
                             </div>
@@ -103,7 +117,7 @@ export const MembershipPrices = (props : MembershipPricesProps) => {
                                         Membership fee for {item.toString().toLowerCase()}
                                     </p>
                                 </div>
-                                <Button color="green" selected={true} onClick={() => alert('Redirecting to Stripe API...')}>
+                                <Button color="green" selected={true} onClick={() => goToCheckout(item)}>
                                     {`Join as a ${item.toString().toLowerCase()}`}
                                 </Button>
                             </div>
@@ -112,7 +126,7 @@ export const MembershipPrices = (props : MembershipPricesProps) => {
                                 <h2 className={style.explanationTitle}>
                                     Make a donation of any amount you wish
                                 </h2>
-                                <Button color="green" selected={true} onClick={() => alert('Redirecting to Stripe API...')}>
+                                <Button color="green" selected={true} onClick={() => goToCheckout(item)}>
                                     Donate to STORK
                                 </Button>
                             </div>

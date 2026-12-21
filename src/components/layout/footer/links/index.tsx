@@ -1,11 +1,15 @@
 import styles from './index.module.scss';
 
-const LinksMapping : Record<string, string> = {
-    "By Laws": "/by-laws",
-    "Site Map": "/site-map",
+export const ExternalLinksMapping : Record<string, string> = {
     "SportRxiv": "https://sportrxiv.org/index.php/server",
     "Communication in Kinesiology": "https://storkjournals.org/index.php/cik",
     "Kinesiology Books": "https://kinesiologybooks.org/index.php/stork/index",
+}
+
+const LinksMapping : Record<string, string> = {
+    "By Laws": "/by-laws",
+    "Site Map": "/site-map",
+    ...ExternalLinksMapping,
 }
 
 type LinksProps = {

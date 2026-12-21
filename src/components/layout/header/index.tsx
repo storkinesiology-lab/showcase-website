@@ -4,10 +4,15 @@ import { Location, useLocation } from "../../../app/providers/locationProvider";
 import { useNavigate } from "react-router-dom";
 import { useIsMobileWidth } from "../../../hooks/useIsMobileWidth";
 import { useOverlay } from "../../../app/providers/overlayProvider";
+import { ExternalLinksMapping } from "../footer/links";
 import styles from './index.module.scss';
 
 import menuIcon from '../../../assets/icons/menu.svg';
 import closeIcon from '../../../assets/icons/close.svg';
+
+const openExternal = (url: string) => {
+    window.open(url, '_blank', 'noreferrer');
+};
 
 export const Header = () => {
     const { location } = useLocation();
@@ -55,6 +60,15 @@ export const Header = () => {
                     >
                         About us
                     </Navigation>
+                    {Object.entries(ExternalLinksMapping).map(([label, url]) => (
+                        <Navigation
+                            key={label}
+                            selected={false}
+                            onClick={() => openExternal(url)}
+                        >
+                            {label}
+                        </Navigation>
+                    ))}
                     <Button
                             selected={location === Location.Membership}
                             color="black"
@@ -97,6 +111,18 @@ export const MenuOverlay = () => {
                 >
                     About us
                 </Navigation>
+                {Object.entries(ExternalLinksMapping).map(([label, url]) => (
+                    <Navigation
+                        key={label}
+                        selected={false}
+                        onClick={() => {
+                            openExternal(url);
+                            setOverlayIsOpen(false);
+                        }}
+                    >
+                        {label}
+                    </Navigation>
+                ))}
             </div>
             <Button
                     color="green"

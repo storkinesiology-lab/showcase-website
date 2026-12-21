@@ -10,6 +10,7 @@ import styles from "./App.module.scss";
 import { ByLaws } from "../pages/bylaws";
 import { SiteMap } from "../pages/sitemap";
 import { About } from "../pages/about";
+import { ThankYou } from "../pages/thankyou";
 import { useEffect } from "react";
 import { OverlayProvider, useOverlay } from "./providers/overlayProvider";
 
@@ -46,6 +47,7 @@ function AppContent() {
               <Route path="/membership" element={<Membership />} />
               <Route path="/by-laws" element={<ByLaws />} />
               <Route path="/site-map" element={<SiteMap />} />
+              <Route path="/thank-you" element={<ThankYou />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             <Footer />
