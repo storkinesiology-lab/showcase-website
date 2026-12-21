@@ -9,6 +9,7 @@ import styles from './index.module.scss';
 
 import menuIcon from '../../../assets/icons/menu.svg';
 import closeIcon from '../../../assets/icons/close.svg';
+import storkLogo from '../../../assets/icons/stork_logo.svg';
 
 const openExternal = (url: string) => {
     window.open(url, '_blank', 'noreferrer');
@@ -27,10 +28,10 @@ export const Header = () => {
             <button className={styles.logo}
                     onClick={() => {
                         navigate('/');
-                        setOverlayIsOpen(false); 
+                        setOverlayIsOpen(false);
                     }}
             >
-                STORK
+                <img className={styles.logoImage} src={storkLogo} alt="STORK logo" />
             </button>
             {isMobile ?
                 <div className={styles.mobileNavigation}>
@@ -45,8 +46,8 @@ export const Header = () => {
                             <img src={menuIcon} alt="Menu Icon" />
                         }
                     </Button>
-                </div> 
-            : 
+                </div>
+            :
                 <nav className={styles.navigation}>
                     <Navigation
                         selected={location === Location.Missions}
@@ -73,6 +74,7 @@ export const Header = () => {
                             selected={location === Location.Membership}
                             color="black"
                             size={1}
+                            className={styles.compactButton}
                             onClick={() => navigate('/membership')}
                     >
                         Join us

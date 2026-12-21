@@ -1,8 +1,9 @@
 @import '../../../styles/global.scss';
 
 .logo {
+    padding: 0;
+    border: none;
     background-color: transparent;
-    border-color: transparent;
 
     font-size: 1.5rem;
     font-style: normal;
@@ -17,12 +18,19 @@
     }
 }
 
+.logoImage {
+    display: block;
+    height: 6rem;
+    width: auto;
+}
+
 .header {
     display: flex;
-    padding: 2rem 2.5rem;
+    padding: 0.75rem 2.5rem;
     justify-content: space-between;
     align-items: center;
     align-self: stretch;
+    gap: 2rem;
 
     position: sticky;
     top: 0;
@@ -36,8 +44,19 @@
 
 .navigation {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: center;
-    gap: 3.5rem;
+    gap: 0.5rem 1.25rem;
+
+    * {
+        white-space: nowrap;
+    }
+}
+
+// Tighter padding so long labels fit on a single line
+.compactButton {
+    padding: 0.5rem 0.75rem;
 }
 
 .menuOverlay {
