@@ -2,7 +2,7 @@ import styles from './index.module.scss';
 
 export const ExternalLinksMapping : Record<string, string> = {
     "SportRxiv": "https://sportrxiv.org/index.php/server",
-    "Communication in Kinesiology": "https://storkjournals.org/index.php/cik",
+    "Communications in Kinesiology": "https://storkjournals.org/index.php/cik",
     "Kinesiology Books": "https://kinesiologybooks.org/index.php/stork/index",
 }
 
